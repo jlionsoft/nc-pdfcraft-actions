@@ -48,4 +48,17 @@ final class Settings {
 		$value = $this->appConfig->getValueString(Application::APP_ID, 'ocr_language', 'en');
 		return preg_match('/^[a-z]{2,3}(?:[+,][a-z]{2,3})*$/', $value) === 1 ? $value : 'en';
 	}
+
+	/** Folder with the OCR models, passed to pdfcraft-cli as PDFCRAFT_MODELS */
+	public function modelsPath(): string {
+		$configured = $this->appConfig->getValueString(Application::APP_ID, 'models_path', '');
+		if ($configured !== '') {
+			return $configured;
+		}
+		$fromEnv = getenv('PDFCRAFT_MODELS');
+		if (is_string($fromEnv) && $fromEnv !== '') {
+			return $fromEnv;
+		}
+		return is_dir('/opt/pdfcraft/models') ? '/opt/pdfcraft/models' : '';
+	}
 }
