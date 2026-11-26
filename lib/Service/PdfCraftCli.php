@@ -63,6 +63,11 @@ final class PdfCraftCli {
 			'LANG' => 'C.UTF-8',
 		];
 
+		$models = $this->settings->modelsPath();
+		if ($models !== '') {
+			$env['PDFCRAFT_MODELS'] = $models;
+		}
+
 		$pipes = [];
 		$process = proc_open($command, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $workDir, $env);
 		if (!is_resource($process)) {
