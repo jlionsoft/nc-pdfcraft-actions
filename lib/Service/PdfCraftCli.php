@@ -127,6 +127,7 @@ final class PdfCraftCli {
 				'exitCode' => $exitCode,
 				'timedOut' => $timedOut,
 				'stderr' => mb_substr($stderr, 0, 2000),
+				'stdout' => mb_substr($stdout, 0, 2000),
 			]);
 		}
 		return $result;
