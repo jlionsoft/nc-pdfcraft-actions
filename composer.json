@@ -1,0 +1,23 @@
+{
+  "name": "todo/pdfcraft_actions",
+  "description": "Nextcloud app: PDF actions in the Files context menu, powered by PdfCraft",
+  "type": "project",
+  "license": "AGPL-3.0-or-later",
+  "require": {
+    "php": ">=8.2"
+  },
+  "require-dev": {
+    "nextcloud/ocp": "dev-stable35"
+  },
+  "autoload": {
+    "psr-4": {
+      "OCA\\PdfCraftActions\\": "lib/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.2"
+    }
+  }
+}
